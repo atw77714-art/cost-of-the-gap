@@ -1,0 +1,574 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: aliceblue;
+  font-family: "Lora", sans-serif;
+}
+
+.hero {
+  width: 100%;
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.heroBg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 115%;
+  object-fit: cover;
+  z-index: -2;
+  transform: scale(1.05);
+  animation: slowZoom 13s ease-out forwards;
+}
+
+.heroOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(5, 8, 20, 0.94) 0%,
+      rgba(5, 8, 20, 0.68) 42%,
+      rgba(5, 8, 20, 0.18) 100%
+    ),
+    radial-gradient(
+      circle at 75% 45%,
+      rgba(170, 114, 223, 0.24),
+      transparent 36%
+    );
+}
+
+.heroContent {
+  width: 70%;
+  margin-left: 5%;
+  color: #f8f4ee;
+  animation: fadeUp 1.1s ease-out both;
+}
+
+.heroKicker {
+  font-size: 13px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #aa72df;
+  margin-bottom: 20px;
+  font-weight: bold;
+}
+
+.mainHeading {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(100px, 12vw, 190px);
+  line-height: 0.8;
+  letter-spacing: -7px;
+  font-weight: 500;
+  color: #f8f4ee;
+  margin-bottom: 5%;
+  max-width: 1000px;
+}
+
+.mainHeading span {
+  display: block;
+}
+
+.mainHeading span:nth-child(2) {
+  margin-left: 6vw;
+}
+
+.subtitle {
+  margin-top: 40px;
+  margin-left: 10%;
+  max-width: 800px;
+  color: rgba(248, 244, 238, 0.82);
+  font-size: clamp(18px, 2vw, 27px);
+  line-height: 1.35;
+}
+
+.scrollHint {
+  position: absolute;
+  bottom: 34px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: rgba(248, 244, 238, 0.75);
+  font-size: 12px;
+  letter-spacing: 2px;
+  animation: bounce 1.7s infinite;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slowZoom {
+  from {
+    transform: scale(1.05);
+  }
+  to {
+    transform: scale(1.12);
+  }
+}
+
+@keyframes bounce {
+  0%,
+  100% {
+    transform: translate(-50%, 0);
+  }
+  50% {
+    transform: translate(-50%, 8px);
+  }
+}
+
+.intro {
+  margin-top: 50px;
+  margin-bottom: 75px;
+}
+
+.intro p {
+  width: 100%;
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.7;
+  text-align: left;
+}
+
+/* Main body */
+
+.narrative {
+  width: 65%;
+  margin: 0 auto;
+  padding: 60px 0;
+}
+
+.hook {
+  margin-bottom: 30px;
+}
+
+.hook h2 {
+  font-size: 60px;
+}
+
+.hookText {
+  margin-top: 25px;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.chartContainer {
+  width: 100%;
+  height: 650px;
+  background: transparent;
+  padding: 10px 0;
+  margin-top: 10px;
+}
+
+.hookWrapper {
+  position: relative;
+}
+
+.messiImage {
+  position: absolute;
+  left: 2%;
+  top: 23.6%;
+  width: 46%;
+  height: 70%;
+  object-fit: cover;
+  z-index: 5;
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+.messiLabel {
+  position: absolute;
+  left: 5%;
+  bottom: 10%;
+  z-index: 8;
+  color: #fefefe;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
+  pointer-events: none;
+}
+
+.messiLabel strong {
+  display: block;
+  font-size: 46px;
+  line-height: 1;
+}
+
+.messiLabel span {
+  display: block;
+  margin-top: 10px;
+  font-size: 18px;
+  opacity: 0.85;
+}
+
+/* Revenue */
+.revenue h2 {
+  font-size: 60px;
+}
+
+.revenueText {
+  margin-top: 25px;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.revenue {
+  margin-bottom: 80px;
+}
+
+.revenueWrapper {
+  display: flex;
+  gap: 30px;
+  align-items: stretch;
+}
+
+.mapContainer {
+  width: 50%;
+  height: 560px;
+  background: rgba(255, 255, 255, 0.45);
+  border-radius: 18px;
+  padding: 20px;
+  margin-top: 40px;
+}
+
+.revenuePanel {
+  width: 50%;
+  height: 560px;
+  background: rgba(255, 255, 255, 0.45);
+  padding: 30px;
+  border-radius: 18px;
+  margin-top: 40px;
+}
+
+.panelLabel {
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  opacity: 0.6;
+  margin-bottom: 8px;
+}
+
+/* xinde */
+
+.revenueCards {
+  display: flex;
+  gap: 16px;
+  margin: 20px 0;
+}
+
+.revenueCard {
+  flex: 1;
+  padding: 16px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.revenueCard span {
+  font-size: 12px;
+  opacity: 0.65;
+}
+
+.revenueCard p {
+  font-size: 15px;
+  margin-top: 6px;
+}
+
+.revenueCard h4 {
+  font-size: 28px;
+  margin-top: 6px;
+}
+
+.gapText {
+  font-size: 15px;
+  line-height: 1.5;
+  margin: 18px 0 20px;
+}
+
+.smallChart {
+  margin-top: -8%;
+  width: 100%;
+  height: 280px;
+}
+
+/* attention gap */
+
+.attention {
+  margin-bottom: 80px;
+}
+
+.attention h2 {
+  font-size: 60px;
+}
+
+.attentionText {
+  margin-top: 25px;
+  margin-bottom: 35px;
+}
+
+.attentionText p {
+  font-size: 17px;
+  line-height: 1.6;
+  margin: 0 0 16px 0;
+}
+
+.attentionText p:last-child {
+  margin-bottom: 0;
+}
+
+.attentionChart {
+  width: 100%;
+  height: 560px;
+  background: rgba(255, 255, 255, 0.45);
+  border-radius: 18px;
+  padding: 25px;
+}
+
+
+/* ACL */
+
+.physical {
+  margin-bottom: 80px;
+}
+
+.physical h2 {
+  font-size: 60px;
+}
+
+.physicalText {
+  margin-top: 25px;
+  margin-bottom: 35px;
+}
+
+.physicalText p {
+  font-size: 17px;
+  line-height: 1.6;
+  margin: 0 0 16px 0;
+}
+
+.physicalPanel {
+  background: rgba(255, 255, 255, 0.45);
+  border-radius: 18px;
+  padding: 30px;
+}
+
+#aclSlider {
+  width: 100%;
+  margin-bottom: 25px;
+}
+
+.stageInfo {
+  margin-bottom: 20px;
+}
+
+.aclTimeline {
+  width: 100%;
+  height: 430px;
+}
+
+/* perception */
+.perception {
+  margin-top: 45px;
+  padding-top: 30px;
+  border-top: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+.perception h3 {
+  font-size: 30px;
+  margin-bottom: 20px;
+}
+
+.perception p {
+  font-size: 16px;
+  line-height: 1.7;
+  margin-bottom: 18px;
+  max-width: 850px;
+}
+
+/* HOPE */
+
+.hope {
+  margin-bottom: 120px;
+}
+
+.hope h2 {
+  font-size: 55px;
+}
+
+.hopeText {
+  margin-top: 12px;
+  margin-bottom: 35px;
+  max-width: 100%;
+}
+
+.hopeText p {
+  font-size: 17px;
+  line-height: 1.7;
+  margin: 0 0 16px 0;
+}
+
+.hopeText p:last-child {
+  margin-bottom: 0;
+}
+
+.hopePanel {
+  background: rgba(255,255,255,0.45);
+  border-radius: 18px;
+  padding: 35px 42px 45px;
+  overflow: hidden;
+}
+
+.hopeInfo {
+  margin-bottom: 25px;
+}
+
+.hopeInfo h3 {
+  font-size: 52px;
+  margin-bottom: 8px;
+}
+
+.hopeInfo p {
+  font-size: 17px;
+  opacity: 0.7;
+  margin-bottom: 10px;
+}
+
+.hopeInfo h4 {
+  font-size: 26px;
+}
+
+#attendanceSlider {
+  width: 100%;
+  margin-bottom: 18px;
+}
+
+.stadiumNote {
+  font-size: 14px;
+  line-height: 1.5;
+  opacity: 0.62;
+  margin-bottom: 28px;
+  max-width: 760px;
+}
+
+/* stadium-like container */
+
+.stadiumBowl {
+  position: relative;
+  width: 100%;
+  padding: 34px 34px 28px;
+  border-radius: 50% 50% 22px 22px / 32% 32% 20px 20px;
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      ellipse at center top,
+      rgba(170, 114, 223, 0.18),
+      rgba(170, 114, 223, 0.06) 32%,
+      transparent 62%
+    ),
+    linear-gradient(
+      to bottom,
+      rgba(255,255,255,0.2),
+      rgba(255,255,255,0.04)
+    );
+
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.55),
+    inset 0 -35px 55px rgba(80, 90, 120, 0.08);
+
+  transform: perspective(900px) rotateX(7deg);
+  transform-origin: top center;
+}
+
+/* subtle pitch / empty centre suggestion */
+
+.stadiumBowl::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -20%;
+  width: 46%;
+  height: 42%;
+  transform: translateX(-50%);
+
+  border-radius: 50% 50% 0 0;
+  background: rgba(225, 235, 240, 0.42);
+  box-shadow: 0 0 40px rgba(225, 235, 240, 0.55);
+  pointer-events: none;
+}
+
+/* crowd lights */
+
+.seatGrid {
+  position: relative;
+  z-index: 2;
+
+  display: grid;
+  grid-template-columns: repeat(34, 1fr);
+  gap: 7px;
+
+  width: 100%;
+}
+
+.seat {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+
+  background: rgba(95, 105, 125, 0.17);
+  opacity: 0.5;
+
+  transition:
+    background-color 0.45s ease,
+    box-shadow 0.45s ease,
+    transform 0.45s ease,
+    opacity 0.45s ease;
+}
+
+.seat::before {
+  display: none;
+}
+
+.seat.active {
+  background: #aa72df;
+  opacity: 1;
+  transform: scale(1.15);
+  box-shadow:
+    0 0 8px rgba(170, 114, 223, 0.7),
+    0 0 20px rgba(170, 114, 223, 0.32);
+}
+
+/* small irregularity so it feels less like a booking grid */
+
+.seat:nth-child(3n) {
+  opacity: 0.42;
+}
+
+.seat:nth-child(5n) {
+  transform: translateY(1.5px);
+}
+
+.seat:nth-child(7n) {
+  transform: translateY(-1.5px);
+}
+
+.seat.active:nth-child(5n) {
+  transform: translateY(1.5px) scale(1.15);
+}
+
+.seat.active:nth-child(7n) {
+  transform: translateY(-1.5px) scale(1.15);
+}

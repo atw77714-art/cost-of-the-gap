@@ -1,0 +1,11 @@
+Country,Code,LeagueType,LeagueName,TotalRevenue,Matchday,Broadcasting,Sponsorship
+England,GBR,Male,Premier League,7400,14,52,34
+England,GBR,Female,Women's Super League,76,18,15,67
+Germany,DEU,Male,Bundesliga,3800,14,40,46
+Germany,DEU,Female,Frauen-Bundesliga,25,10,21,69
+Spain,ESP,Male,La Liga,3800,18,48,34
+Spain,ESP,Female,Liga F,25,12,19,69
+France,FRA,Male,Ligue 1,2600,12,27,61
+France,FRA,Female,Premiere Ligue,14,15,13,72
+Italy,ITA,Male,Serie A,2900,14,52,34
+Italy,ITA,Female,Serie A Femminile,11,15,13,72

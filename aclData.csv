@@ -1,0 +1,11 @@
+Group,Stage,Days,Description
+Male,Injury,0,The starting point of ACL injury
+Male,Surgery,6,Median days from ACL injury to surgery
+Male,Rehab start,14,Approximate rehabilitation period
+Male,Return to training,180,Approximate time before returning to team training
+Male,Return to play,248,Average return-to-play time after reconstruction
+Female,Injury,0,The starting point of ACL injury
+Female,Surgery,19,Median days from ACL injury to surgery
+Female,Rehab start,35,Approximate rehabilitation period
+Female,Return to training,240,Approximate time before returning to team training
+Female,Return to play,320,Average return-to-play time after reconstruction

@@ -1,0 +1,268 @@
+<head>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.plot.ly/plotly-3.4.0.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&display=swap"
+    rel="stylesheet"
+  />
+</head>
+
+<!-- Hero section -->
+
+<body>
+  <header class="hero">
+    <img src="bg.jpg" alt="Celebration" class="heroBg" />
+    <div class="heroOverlay"></div>
+
+    <div class="heroContent">
+      <!-- <p class="heroKicker">DATA JOURNALISM / WOMEN'S FOOTBALL</p> -->
+
+      <h1 class="mainHeading">
+        <span>Cost of</span>
+        <span>the Gap</span>
+      </h1>
+
+      <p class="subtitle">
+        How structural inequality continues to shape women's football.
+      </p>
+    </div>
+
+    <div class="scrollHint">TRACE THE GAP ↓</div>
+  </header>
+
+  <!-- Main body -->
+
+  <main class="narrative">
+    <!-- Brief intro -->
+
+    <section class="intro">
+      <p>
+        Women’s football is more visible than ever. Deloitte (2026) revealed
+        that the top 15 revenue-generating women’s clubs reached €158 million in
+        combined revenue, having an increase of 35% compared to the previous
+        year. However, the rising visibility has not erased the inequality. This
+        story follows the gap and discovers how money, research and systemic
+        support are unevenly distributed between male and female football. It’s
+        more than a financial divide; so how would the system decide who’s
+        visible, who’s valued and who’s protected?
+      </p>
+    </section>
+
+    <!-- Hook -->
+
+    <section class="hook">
+      <h2>FAIR PLAY, UNFAIR PAY</h2>
+      <p class="hookText">
+        With similar status at the top of the game, there’s still a huge pay gap
+        between male and female superstars. Both as World Cup and Ballon d'Or
+        winners, both being the iconic figures of Barcelona’s men and women,
+        Lionel Messi’s reported yearly income is about 60 times of Aitana
+        Bonmatí’s (ESPN, 2026; Salary Sport, 2025). The chart below turns that
+        difference into space. Through the large square for the elite male
+        player and numerous shattered boxes of elite female players, it shows
+        how unevenly football’s rewards are distributed, even among the players
+        who have reached the very top.
+      </p>
+
+      <p class="hookText">
+        In football, visibility creates money, and money creates more
+        visibility. Beyond individual players, the revenue structure of football
+        leagues keeps the cycle moving.
+      </p>
+
+      <div class="hookWrapper">
+        <img src="messi.jpg" class="messiImage" />
+
+        <div class="messiLabel">
+          <strong>Lionel Messi</strong>
+          <span>€60.5+ M Annual Income</span>
+        </div>
+
+        <div id="hookPlotly" class="chartContainer"></div>
+      </div>
+    </section>
+
+    <!-- Revenue -->
+
+    <section class="revenue">
+      <h2>FROM PLAYERS TO LEAGUES</h2>
+
+      <p class="revenueText">
+        The gap also sits inside the structure of the leagues themselves. The
+        revenue of a league often depends on 3 components: matchday income,
+        broadcasting and sponsorship. A balanced structure matters because it
+        gives a league more than one way to grow, and factors like broadcasting
+        also turn games into visibility and public attention. In Europe’s “Big
+        5” men’s leagues, this structure is already highly developed. In the
+        2023/24 season, they generated €20.4 billion in the 2023/24 season, with
+        the contribution of €9.4 billion from broadcasting alone (Deloitte,
+        2025). That scale shows how men’s football is supported not just by fans
+        in stadiums, but by a wider commercial and media system built around the
+        game.
+      </p>
+
+      <p class="revenueText">
+        This map compares 5 countries where men’s and women’s top divisions
+        exist side by side. In each case, the women’s league is growing, but the
+        financial base remains much smaller. Also, male leagues often have a
+        more even-distributed structure among the 3 components, while female
+        leagues often heavily depend on less stable sponsorship and have a very
+        small percentage of broadcasting.
+      </p>
+
+      <div class="revenueWrapper">
+        <div id="revenueMap" class="mapContainer"></div>
+
+        <div class="revenuePanel">
+          <p class="panelLabel">Selected league market</p>
+          <h3 id="selectedCountry">England</h3>
+
+          <div class="revenueCards">
+            <div class="revenueCard">
+              <span>Men's league</span>
+              <p id="maleLeagueName">Premier League</p>
+              <h4 id="maleRevenue">€7200M</h4>
+            </div>
+
+            <div class="revenueCard">
+              <span>Women's league</span>
+              <p id="femaleLeagueName">Women's Super League</p>
+              <h4 id="femaleRevenue">€52M</h4>
+            </div>
+          </div>
+
+          <p id="revenueGapText" class="gapText"></p>
+
+          <div id="revenueChart" class="smallChart"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="attention">
+      <h2>ATTENTION GAP</h2>
+
+      <div class="attentionText">
+        <p>
+          When women’s football is shown less, less attention is paid to them
+          about their real demands. The same pattern appears in research and
+          medical support. In an audit of 722 elite football performance and
+          injury studies, 83% focused on male players only, while just 13%
+          focused on female players only; besides, women only made up 7% of the
+          participants across all research (Clausen et al., 2025). The chart
+          below shows that female-focused studies are increasing over time, but
+          the research is still mainly based on male athletes.
+        </p>
+
+        <p>
+          Football knowledge is not neutral, and female players are training,
+          playing and receiving medical treatment based on male data; they are
+          very easily treated as a “variation” of men rather than the baseline
+          of the knowledge.
+        </p>
+      </div>
+
+      <div id="researchTrendChart" class="attentionChart"></div>
+    </section>
+
+    <section class="physical">
+      <h2>PHYSICAL CRISIS</h2>
+
+      <div class="physicalText">
+        <p>
+          As games of women’s football have become more professional, the needs
+          of players are rising faster than the system supports them (Le et al.,
+          2025). When football is built around men first, the physical
+          consequences reveal the gap, and they can interrupt seasons, delay
+          development and reshape careers.
+        </p>
+
+        <p>
+          Professional female footballers face an ACL (Anterior Cruciate
+          Ligament) injury rate of 0.91 per 1000 hours, compared with 0.37 for
+          male players, which is around 2.5 times higher (Bloch et al., 2025).
+          The risk is not only shaped by various physiological conditions;
+          however, it might be misunderstood as personal vulnerability rather
+          than a sign that the game is not designed equally to protect their
+          bodies.
+        </p>
+
+        <p>
+          The timeline below starts both male and female player on the same day:
+          the day of their ACL injury. Across the stages from surgery to
+          training to finally returning to play, it compares how the recovery
+          can diverge. The figures are not individual medical records. They are
+          an illustrative pathway based on published professional football
+          studies, showing how delays in care and longer time loss can shape the
+          recovery.
+        </p>
+      </div>
+
+      <div class="physicalPanel">
+        <input type="range" id="aclSlider" min="0" max="4" value="0" step="1" />
+
+        <div class="stageInfo">
+          <h3 id="aclStageTitle">Injury</h3>
+          <p id="aclStageText">The starting point of ACL injury.</p>
+        </div>
+
+        <div id="aclTimeline" class="aclTimeline"></div>
+      </div>
+    </section>
+
+    <section class="hope">
+      <h2>A SPACE STILL GROWING</h2>
+
+      <div class="hopeText">
+        <p>
+          The gap does not end in one chart; it moves from salaries to the
+          league’s revenue structure, to research, and to the body. Across each
+          layer, the same question returns and the same cycle repeats.
+        </p>
+
+        <p>
+          But the story is not only about absence. Women’s football is also
+          growing rapidly with record crowds and new audiences. Visibility alone
+          can’t fix the problem of inequality, but it can change how the game is
+          noticed and viewed in its own way. Below, the seats trace iconic
+          moments when women’s football lit up the stadium. Each seat means more
+          than a number; the audience is already here, it’s time for the system
+          to catch up.
+        </p>
+      </div>
+
+      <div class="hopePanel">
+        <div class="hopeInfo">
+          <h3 id="attendanceYear">2001</h3>
+
+          <p id="attendanceEvent">Women's UEFA Cup Final</p>
+
+          <h4 id="attendanceNumber">12,400 spectators</h4>
+        </div>
+
+        <input
+          type="range"
+          id="attendanceSlider"
+          min="0"
+          max="4"
+          value="0"
+          step="1"
+        />
+
+        <p class="stadiumNote">
+          Each glowing point represents a share of the record crowd, abstracting
+          the atmosphere of a stadium gradually filling with spectators.
+        </p>
+
+        <div class="stadiumBowl">
+          <div id="seatGrid" class="seatGrid"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
